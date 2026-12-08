@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Dependencies and builds
+node_modules/
+dist/
+build/
+
+# Secrets and logs
+.env
+.env.*
+*.log
