@@ -30,7 +30,7 @@
           />
         </a>
         <a class="nav_member" href="*">Home</a>
-        <a class="nav_member" href="*">Destinatons</a>
+        <a class="nav_member" href="*">Destinations</a>
         <a class="nav_member" href="*">Trip Planner</a>
         <a class="nav_member" href="*">Tours Info</a>
         <a class="nav_member" href="*">Contact us</a>
@@ -61,18 +61,118 @@
             </div>
           </a>
         </section>
-      </section>
-      <div>
-        <section id="featured-destinations">
-          <div>
-            <h2 class="reduced-margin">Featured Destinations</h2>
-            <p class="reduced-margin">
-              Filter thorugh our recommended and featured destinations here!
-            </p>
+
+        <section id="featured-container">
+          <div id="featured">
+            <div>
+              <h2 class="reduced-margin">Featured Destinations</h2>
+              <p class="reduced-margin">
+                Filter thorugh our recommended and featured destinations here!
+              </p>
+            </div>
+            <hr />
+            <div
+              role="group"
+              aria-label="Filter destinations by category"
+              id="bttn-row"
+            >
+              <button
+                type="button"
+                class="filter-button"
+                active
+                data-category="all"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="filter-button"
+                data-category="nature"
+              >
+                Nature
+              </button>
+              <button
+                type="button"
+                class="filter-button"
+                data-category="culture"
+              >
+                Culture
+              </button>
+              <button type="button" class="filter-button" data-category="city">
+                City
+              </button>
+            </div>
+            <div id="featured-grid" class="cards-grid">
+              <a href="*" class="no-a-style"
+                ><article class="featured-article">
+                  <img
+                    src="./assets/images/pexels-mihman-41310777.jpg"
+                    alt="A photo of the Prizren Old Town"
+                  />
+                  <div class="featured-article-text">
+                    <h3 class="featured-article-text-header">
+                      Prizren Old Town
+                    </h3>
+                    <p class="featured-article-text-para">
+                      Ottoman-era stone bridges, vibrant riverside cafés, and
+                      sweeping panoramic views from Prizren Fortress.
+                    </p>
+                  </div>
+                </article>
+              </a>
+              <a href="*" class="no-a-style"
+                ><article class="featured-article">
+                  <img
+                    src="./assets/images/pexels-slrajeti-39336250.jpg"
+                    alt="A photo of the sharr mountains"
+                  />
+                  <div>
+                    <h3 class="featured-article-text-header">
+                      Sharr Mountains
+                    </h3>
+                    <p class="featured-article-text-para">
+                      Sweeping alpine ridges, glacial lakes, and year-round
+                      hiking and ski trails in southern Kosova.
+                    </p>
+                  </div>
+                </article>
+              </a>
+              <a href="*" class="no-a-style"
+                ><article class="featured-article">
+                  <img
+                    src="./assets/images/pexels-denis-sllovinja-260504482-16571762.jpg"
+                    alt="Drone shot of Prishtina, Kosovas capital city"
+                  />
+                  <div>
+                    <h3 class="featured-article-text-header">Prishtina</h3>
+                    <p class="featured-article-text-para">
+                      Youthful energy, specialty coffee culture, iconic
+                      landmarks, and a vibrant contemporary arts scene.
+                    </p>
+                  </div>
+                </article>
+              </a>
+              <a href="*" class="no-a-style">
+                <article class="featured-article">
+                  <img
+                    src="./assets/images/pexels-sabinakallari-39076193.jpg"
+                    alt="Scenic photo of the accursed mountains in Kosova"
+                  />
+                  <div>
+                    <h3 class="featured-article-text-header">
+                      Accursed Mountains
+                    </h3>
+                    <p class="featured-article-text-para">
+                      Jagged limestone peaks, dramatic gorges like Rugova
+                      Canyon, and rugged alpine trails in western Kosova.
+                    </p>
+                  </div>
+                </article>
+              </a>
+            </div>
           </div>
         </section>
-      </div>
+      </section>
     </main>
   </body>
 </html>
-<!--fix anchor tags fix action elements-->
