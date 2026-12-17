@@ -2,6 +2,8 @@
   body {
     margin: 0;
     min-width: 550px;
+    font-family:
+      "Plus Jakarta Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   header {
     position: sticky;
@@ -28,6 +30,10 @@
     transition:
       background-color 0.2s ease,
       color 0.2s ease;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
   }
   .nav_member:hover {
     background-color: rgba(30, 58, 138, 0.08);

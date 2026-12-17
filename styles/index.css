@@ -6,3 +6,113 @@
     url("../assets/images/pexels-adriatikrudari-22854928.jpg") center / cover
       no-repeat;
 }
+.hero-content {
+  margin-top: 10px;
+  max-width: 60%;
+  flex-grow: 1;
+  min-width: 424px;
+  background-color: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 10px;
+  text-align: center;
+}
+h1 {
+  margin: 10px;
+  font-size: 50px;
+}
+#main-paragraph {
+  padding: 10px;
+}
+.action {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 120px;
+  width: 180px;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+}
+.action:hover {
+  transform: scale(2);
+  background-size: cover;
+  justify-content: flex-start;
+}
+#destinations:hover {
+  background-image: url(../assets/images/pexels-omerovic-cetinkaya-2018604611-40697269.jpg);
+}
+#planner:hover {
+  background-image: url(../assets/images/pexels-marina-zasorina-7634698.jpg);
+}
+#hero-container,
+#action-container,
+#featured-container {
+  display: flex;
+  justify-content: center;
+}
+#action-container {
+  gap: 100px;
+  margin-top: 65px;
+}
+.no-a-style {
+  color: inherit;
+  text-decoration: none;
+}
+
+#featured {
+  flex-grow: 1;
+  max-width: 60%;
+  margin-top: 65px;
+  background-color: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 10px;
+}
+hr {
+  border: none;
+  border-top: 1px solid black;
+}
+.reduced-margin {
+  margin: 10px;
+}
+#bttn-row {
+  text-align: center;
+}
+.featured-article > img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 10px;
+}
+.featured-article {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.featured-article-text-header {
+  margin: 0;
+  margin-top: 13px;
+}
+.featured-article-text-para {
+  margin: 0;
+  margin-top: 6px;
+}
+#featured-grid article {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+  border-radius: 10px;
+  margin: 0 10px;
+}
+#featured-grid article:hover {
+  transform: scale(1.02);
+  background-color: rgba(255, 255, 255, 0.3);
+}
+#featured {
+  text-align: center;
+}
