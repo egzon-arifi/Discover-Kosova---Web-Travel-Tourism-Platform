@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles/global.css" />
     <link rel="stylesheet" href="./styles/index.css" />
     <link rel="icon" type="image/svg+xml" href="./assets/images/icon.svg" />
@@ -11,6 +17,7 @@
       content="Main page for Discover Kosova, Discover Kosova is a online tourism platform aimed toward helping people find the hidden gems that Kosova has to offer"
     />
     <title>Discover Kosova</title>
+    <script src="./scripts/index.js" defer></script>
   </head>
   <body>
     <header>
@@ -22,16 +29,36 @@
             id="main_logo"
           />
         </a>
-        <a class="nav_member">Home</a>
-        <a class="nav_member">Destinatons</a>
-        <a class="nav_member">Trip Planner</a>
-        <a class="nav_member">Tours Info</a>
-        <a class="nav_member">Contact us</a>
+        <a class="nav_member" href="*">Home</a>
+        <a class="nav_member" href="*">Destinatons</a>
+        <a class="nav_member" href="*">Trip Planner</a>
+        <a class="nav_member" href="*">Tours Info</a>
+        <a class="nav_member" href="*">Contact us</a>
       </nav>
     </header>
 
     <main>
-      <section id="hero"></section>
+      <section id="hero">
+        <div class="hero-content">
+          <h1>Discover Kosova</h1>
+          <p id="main-paragraph">
+            Plan your journey through Kosova's breathtaking valleys, UNESCO
+            landmarks, and bustling cities. Browse top destinations or build a
+            custom itinerary tailored to your trip.
+          </p>
+        </div>
+        <a href="*">
+          <div class="action" id="destinations">
+            <p>Destinatons</p>
+          </div>
+        </a>
+        <a href="*">
+          <div class="action" id="planner">
+            <p>Plan your trip</p>
+          </div>
+        </a>
+      </section>
     </main>
   </body>
 </html>
+<!--fix anchor tags fix action elements-->

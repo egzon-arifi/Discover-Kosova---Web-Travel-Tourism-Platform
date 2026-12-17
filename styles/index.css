@@ -5,4 +5,49 @@
     linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.4)),
     url("../assets/images/pexels-adriatikrudari-22854928.jpg") center / cover
       no-repeat;
+  display: grid;
+  place-items: center;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: max-content;
+
+  row-gap: 5rem;
+}
+.hero-content {
+  margin-top: 10px;
+  max-width: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 10px;
+  text-align: center;
+  grid-column: 1/-1;
+}
+h1 {
+  margin: 10px;
+  font-size: 50px;
+}
+#main-paragraph {
+  padding: 10px;
+}
+.action {
+  height: 120px;
+  width: 180px;
+  background-color: white;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+  transition: background-image 0.2 ease;
+}
+.action:hover {
+  transform: scale(2);
+  background-size: cover;
+}
+#destinations:hover {
+  background-image: url(../assets/images/pexels-omerovic-cetinkaya-2018604611-40697269.jpg);
+}
+#planner:hover {
+  background-image: url(../assets/images/pexels-marina-zasorina-7634698.jpg);
 }
