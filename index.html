@@ -18,6 +18,7 @@
     />
     <title>Discover Kosova</title>
     <script src="./scripts/index.js" defer></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
   </head>
   <body>
     <header>
@@ -78,8 +79,7 @@
             >
               <button
                 type="button"
-                class="filter-button"
-                active
+                class="filter-button active"
                 data-category="all"
               >
                 All
@@ -104,7 +104,7 @@
             </div>
             <div id="featured-grid" class="cards-grid">
               <a href="*" class="no-a-style"
-                ><article class="featured-article">
+                ><article class="featured-article" data-category="culture">
                   <img
                     src="./assets/images/pexels-mihman-41310777.jpg"
                     alt="A photo of the Prizren Old Town"
@@ -121,29 +121,30 @@
                 </article>
               </a>
               <a href="*" class="no-a-style"
-                ><article class="featured-article">
+                ><article class="featured-article" data-category="nature">
                   <img
                     src="./assets/images/pexels-slrajeti-39336250.jpg"
                     alt="A photo of the sharr mountains"
                   />
-                  <div>
+                  <div class="featured-article-text">
                     <h3 class="featured-article-text-header">
                       Sharr Mountains
                     </h3>
                     <p class="featured-article-text-para">
                       Sweeping alpine ridges, glacial lakes, and year-round
-                      hiking and ski trails in southern Kosova.
+                      hiking and ski trails in the most prominent mountain range
+                      in southern Kosova.
                     </p>
                   </div>
                 </article>
               </a>
               <a href="*" class="no-a-style"
-                ><article class="featured-article">
+                ><article class="featured-article" data-category="city">
                   <img
                     src="./assets/images/pexels-denis-sllovinja-260504482-16571762.jpg"
                     alt="Drone shot of Prishtina, Kosovas capital city"
                   />
-                  <div>
+                  <div class="featured-article-text">
                     <h3 class="featured-article-text-header">Prishtina</h3>
                     <p class="featured-article-text-para">
                       Youthful energy, specialty coffee culture, iconic
@@ -153,12 +154,12 @@
                 </article>
               </a>
               <a href="*" class="no-a-style">
-                <article class="featured-article">
+                <article class="featured-article" data-category="nature">
                   <img
                     src="./assets/images/pexels-sabinakallari-39076193.jpg"
                     alt="Scenic photo of the accursed mountains in Kosova"
                   />
-                  <div>
+                  <div class="featured-article-text">
                     <h3 class="featured-article-text-header">
                       Accursed Mountains
                     </h3>

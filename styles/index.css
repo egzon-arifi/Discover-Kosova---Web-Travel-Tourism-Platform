@@ -115,4 +115,24 @@ hr {
 }
 #featured {
   text-align: center;
+  /* min-height: 530px; */
+}
+.featured-article-text {
+  text-align: left;
+}
+.filter-button {
+  border-radius: 10px;
+  height: 30px;
+  transition: transform 0.2s ease;
+}
+.filter-button:hover {
+  transform: scale(1.15);
+}
+#bttn-row {
+  margin-bottom: 10px;
+}
+.filter-button.active {
+  background-color: #1e3a8a;
+  color: #ffffff;
+  border-color: #1e3a8a;
 }
