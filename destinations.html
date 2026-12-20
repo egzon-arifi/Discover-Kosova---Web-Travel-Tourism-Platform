@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations & Attractions | Discover Kosova</title>
+    <link rel="stylesheet" href="styles/destinations.css">
+</head>
+<body>
+    <header></header>
+    <main>
+        <section>
+            <h1>Explore Destinations & Attractions</h1>
+            <p>Explore Kosovo and its Landmarks</p>
+        </section>
+        <div class="main-layout">
+        <!-- pjesa majt, me hart kosoves -->
+         <div class="map-column">
+            <aside>
+                <!-- temp -->
+                <h2>harta kosoves</h2> 
+                <p>Legend:</p>
+                <ul>
+                    <li>Cities</li>
+                    <li>Nature</li>
+                    <li>Historical Landmarks</li>
+                </ul>
+                <div>
+                    <img src="assets/images/kosovo.svg">
+                </div>
+            </aside>
+            </div>
+        <div class="results-column">
+        <!-- pjesa right,search e kejt-->
+        <section>
+            <form>
+                <label for="search">Search attractions</label>
+                <input type="text" id="search">
+                <button type="button">All</button>
+                <button type="button">Historical Sites</button>
+                <button type="button">Nature & Parks</button>
+                <button type="button">Cities & Urban</button>
+                <button type="button">Cultural Heritage</button>
+                <label for="region-select">Region</label>
+                <select id="region-select">
+                    <!-- emrat qyteteve -->
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option>
+                </select>
+            </form>
+        </section>
+        <!-- info per regjionin, ndrrohet kur e bon select regjionin nalt  -->
+        <section>
+            <ul>
+               <li id="region">regioni</li> 
+               <li id="sezona">sezona</li> 
+               <li id="kategoria">kategoria</li> 
+               <li id="rekomandim">rekomandim</li> 
+               <li id="hyrja">hyrja</li> 
+            </ul>
+        </section>
+        <!-- location cards -->
+        <section>
+            <article>
+                <!-- veni i par -->
+                <img>
+                <h3>veni i par</h3>
+                <button type="button">View facts</button>
+            </article>
+             <article>
+                <!-- veni i dyt -->
+                <img>
+                <h3>veni i dyt</h3>
+                <button type="button">View more</button>
+            </article>
+        </section>
+        <!-- quick facts -->
+         <section>
+            <h2>Quick Facts comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                    <th>Destination</th>
+                    <th>City/region</th>
+                    <th>Category</th>
+                    <th>Best Season</th>
+                    <th>Duration</th>
+                    <th>Entry Fee</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+         </section>
+        </div>
+        </div>
+    </main>
+    <!-- footer -->
+     <footer>
+        <p>footer</p>
+     </footer>
+</body>
+</html>
