@@ -1,0 +1,12 @@
+.main-layout{
+    display: grid;
+    grid-template-columns: 1fr 1.8fr;
+    gap: 2rem;
+    align-items: start;
+}
+.map-column{
+    border:2px solid black;
+}
+.results-column{
+    border:2px solid black;
+}
