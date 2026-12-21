@@ -1,0 +1,447 @@
+:root {
+  --navy: #1e3a8a;
+  --navy-dark: #172b66;
+  --gold: #c99a1b;
+  --ink: #0f172a;
+  --muted: #5b6475;
+  --paper: #faf9f6;
+  --line: #d9d5cc;
+  --white: #ffffff;
+  --danger: #a12626;
+  --ok: #1d6b45;
+  --nature: #2f7d4f;
+  --culture: #8a5a14;
+  --city: #1e3a8a;
+  --custom: #5b6475;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family:
+    "Plus Jakarta Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+@media screen and (max-width: 699px) {
+  header {
+    background-color: var(--paper);
+  }
+  #nav_container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem;
+  }
+  .nav_member {
+    padding: 0.4rem 0.8rem;
+    border-radius: 10px;
+    background-color: rgba(15, 23, 42, 0.045);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+.nav_member[aria-current="page"] {
+  background-color: rgba(30, 58, 138, 0.12);
+  color: var(--navy);
+}
+
+#planner-banner {
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.5)),
+    url("../assets/images/pexels-slrajeti-39336250.jpg") center / cover
+      no-repeat;
+  color: var(--white);
+  padding: 3.5rem 1.25rem;
+}
+.banner-content {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.banner-content h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+}
+.banner-content p {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 1.05rem;
+}
+
+.planner-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 2rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .planner-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.planner-panel {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.25rem;
+  position: sticky;
+  top: 70px;
+}
+@media (max-width: 900px) {
+  .planner-panel {
+    position: static;
+  }
+}
+.planner-panel h2,
+#itinerary-section h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+#stop-form {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+label {
+  display: block;
+  margin: 0.75rem 0 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+input,
+select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #b9b4a8;
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.form-message {
+  min-height: 1.25rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.form-message.error {
+  color: var(--danger);
+}
+.form-message.ok {
+  color: var(--ok);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn:hover {
+  background-color: rgba(30, 58, 138, 0.08);
+}
+.btn-primary {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  background-color: var(--navy);
+  color: var(--white);
+}
+.btn-primary:hover {
+  background-color: var(--navy-dark);
+}
+.btn-toggle[aria-pressed="true"] {
+  background-color: var(--navy);
+  color: var(--white);
+}
+.btn-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.btn-danger:hover {
+  background-color: rgba(161, 38, 38, 0.08);
+}
+.btn:disabled,
+select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.itinerary-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.summary {
+  margin: 0;
+  color: var(--muted);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.toolbar.actions {
+  margin-top: 1.5rem;
+}
+
+.empty-state {
+  padding: 2rem 1.25rem;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.day-card {
+  margin-bottom: 1.25rem;
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.day-card > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--navy);
+  color: var(--white);
+  position: static;
+}
+.day-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.day-date {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+.day-empty {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.stops {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 1.25rem 0.75rem 2.5rem;
+}
+.stop {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+}
+.stop::before {
+  content: "";
+  position: absolute;
+  left: -1.35rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--line);
+}
+.stop:first-child::before {
+  top: 1.2rem;
+}
+.stop:last-child::before {
+  bottom: calc(100% - 1.2rem);
+}
+.stop:only-child::before {
+  display: none;
+}
+.stop::after {
+  content: "";
+  position: absolute;
+  left: -1.6rem;
+  top: 1rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background-color: var(--gold);
+  border: 2px solid var(--white);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+.stop-main {
+  min-width: 0;
+}
+.stop-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.stop-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.stop-time {
+  font-weight: 700;
+  color: var(--ink);
+}
+.stop-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.tag {
+  padding: 0.05rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.tag-city {
+  color: var(--city);
+}
+.tag-nature {
+  color: var(--nature);
+}
+.tag-culture {
+  color: var(--culture);
+}
+.tag-custom {
+  color: var(--custom);
+}
+
+.stop-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.25rem;
+}
+.icon-btn {
+  min-width: 2.1rem;
+  height: 2.1rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.icon-btn:hover:not(:disabled) {
+  background-color: rgba(15, 23, 42, 0.06);
+}
+.icon-btn.remove:hover:not(:disabled) {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.flat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: stop;
+}
+.flat-list .stop-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.flat-list .stop-card::before {
+  counter-increment: stop;
+  content: counter(stop);
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background-color: var(--navy);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.8rem;
+  text-align: center;
+}
+.flat-list .stop-main {
+  flex: 1;
+}
+
+@media print {
+  header,
+  .planner-panel,
+  #planner-banner,
+  .toolbar,
+  .form-message,
+  .stop-actions {
+    display: none !important;
+  }
+  .planner-layout {
+    display: block;
+    padding: 0;
+  }
+  body {
+    background-color: var(--white);
+  }
+  .day-card,
+  .stop-card {
+    break-inside: avoid;
+  }
+  .day-card > header {
+    background-color: var(--white);
+    color: var(--ink);
+    border-bottom: 2px solid var(--navy);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
