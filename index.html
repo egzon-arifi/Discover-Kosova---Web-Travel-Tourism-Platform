@@ -17,8 +17,8 @@
       content="Main page for Discover Kosova, Discover Kosova is a online tourism platform aimed toward helping people find the hidden gems that Kosova has to offer"
     />
     <title>Discover Kosova</title>
-    <script src="./scripts/index.js" defer></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="./scripts/index.js" defer></script>
   </head>
   <body>
     <header>
@@ -170,6 +170,77 @@
                   </div>
                 </article>
               </a>
+            </div>
+          </div>
+        </section>
+        <section id="spotlight-container">
+          <div id="cultural-spotlight">
+            <h2 class="reduced-margin">Cultural &amp; Seasonal Spotlight</h2>
+            <p class="reduced-margin">
+              Click any topic below to explore Kosova's cuisine, seasons, and
+              heritage.
+            </p>
+            <hr />
+
+            <div class="accordion">
+              <!-- Item 1 (starts open) -->
+              <article class="accordion-item">
+                <button
+                  type="button"
+                  class="accordion-trigger active"
+                  aria-expanded="true"
+                >
+                  <span>Traditional Cuisine &amp; Hospitality</span>
+                  <span class="accordion-icon" aria-hidden="true">−</span>
+                </button>
+                <div class="accordion-panel">
+                  <p>
+                    From freshly baked <strong>flija</strong> and
+                    <strong>pita</strong>
+                    to warm hospitality in traditional guesthouses
+                    (<em>kullas</em>), Kosova's food scene blends Balkan and
+                    Ottoman flavors centered around sharing with guests.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Item 2 (starts closed) -->
+              <article class="accordion-item">
+                <button
+                  type="button"
+                  class="accordion-trigger"
+                  aria-expanded="false"
+                >
+                  <span>Four Seasons of Outdoor Adventure</span>
+                  <span class="accordion-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="accordion-panel" style="display: none">
+                  <p>
+                    Hike alpine ridges in the Accursed and Sharr Mountains in
+                    summer, catch golden autumn foliage across Rugova Canyon, or
+                    hit the ski slopes of Brezovica in winter.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Item 3 (starts closed) -->
+              <article class="accordion-item">
+                <button
+                  type="button"
+                  class="accordion-trigger"
+                  aria-expanded="false"
+                >
+                  <span>UNESCO Heritage &amp; Living History</span>
+                  <span class="accordion-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="accordion-panel" style="display: none">
+                  <p>
+                    Discover centuries-old monuments including medieval
+                    monasteries, Ottoman stone bridges, and bustling old bazaars
+                    across Prizren, Gjakova, and Peja.
+                  </p>
+                </div>
+              </article>
             </div>
           </div>
         </section>
