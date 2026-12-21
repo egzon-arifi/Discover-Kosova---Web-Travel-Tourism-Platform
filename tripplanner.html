@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Plan your trip to Kosova. Pick your travel dates, add destinations and build a custom day-by-day or stop-by-stop itinerary."
+    />
+    <title>Trip Planner | Discover Kosova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/tripplanner.css" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/icon.svg" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="./scripts/tripplanner.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav id="nav_container">
+        <a href="./index.html" class="logo">
+          <img
+            src="./assets/images/logo.svg"
+            alt="Discover Kosova logo, links to the home page"
+            id="main_logo"
+          />
+        </a>
+        <a class="nav_member" href="./index.html">Home</a>
+        <a class="nav_member" href="./destinations.html">Destinations</a>
+        <a class="nav_member" href="./tripplanner.html" aria-current="page"
+          >Trip Planner</a
+        >
+        <a class="nav_member" href="#">Tours Info</a>
+        <a class="nav_member" href="#">Contact us</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="planner-banner">
+        <div class="banner-content">
+          <h1>Trip Planner</h1>
+          <p>
+            Choose your travel dates, add the places you want to see, and
+            arrange them into a plan you can print or share.
+          </p>
+        </div>
+      </section>
+
+      <div class="planner-layout">
+        <aside class="planner-panel" aria-label="Trip settings">
+          <form id="trip-form" novalidate>
+            <h2>Your trip</h2>
+            <label for="trip-name">Trip name</label>
+            <input
+              type="text"
+              id="trip-name"
+              maxlength="60"
+              placeholder="Summer in Kosova"
+              autocomplete="off"
+            />
+
+            <div class="field-row">
+              <div>
+                <label for="trip-start">Arrive</label>
+                <input type="date" id="trip-start" />
+              </div>
+              <div>
+                <label for="trip-end">Leave</label>
+                <input type="date" id="trip-end" />
+              </div>
+            </div>
+            <p id="date-message" class="form-message" role="status"></p>
+          </form>
+
+          <form id="stop-form" novalidate>
+            <h2>Add a stop</h2>
+            <label for="stop-day">Day</label>
+            <select id="stop-day" disabled>
+              <option value="">Set your dates first</option>
+            </select>
+
+            <label for="stop-place">Place</label>
+            <select id="stop-place">
+              <optgroup label="Cities">
+                <option value="Prishtina" data-category="city">Prishtina</option>
+                <option value="Prizren Old Town" data-category="city">
+                  Prizren Old Town
+                </option>
+                <option value="Gjakova Old Bazaar" data-category="city">
+                  Gjakova Old Bazaar
+                </option>
+                <option value="Peja" data-category="city">Peja</option>
+              </optgroup>
+              <optgroup label="Nature">
+                <option value="Sharr Mountains" data-category="nature">
+                  Sharr Mountains
+                </option>
+                <option value="Accursed Mountains" data-category="nature">
+                  Accursed Mountains
+                </option>
+                <option value="Rugova Canyon" data-category="nature">
+                  Rugova Canyon
+                </option>
+                <option value="Mirusha Waterfalls" data-category="nature">
+                  Mirusha Waterfalls
+                </option>
+                <option value="Brezovica Ski Resort" data-category="nature">
+                  Brezovica Ski Resort
+                </option>
+                <option value="Gadime Marble Cave" data-category="nature">
+                  Gadime Marble Cave
+                </option>
+                <option value="Germia Park" data-category="nature">
+                  Germia Park
+                </option>
+              </optgroup>
+              <optgroup label="Culture">
+                <option value="Prizren Fortress" data-category="culture">
+                  Prizren Fortress
+                </option>
+                <option value="Visoki Decani Monastery" data-category="culture">
+                  Visoki Decani Monastery
+                </option>
+                <option value="Patriarchate of Pec" data-category="culture">
+                  Patriarchate of Pec
+                </option>
+                <option value="Gracanica Monastery" data-category="culture">
+                  Gracanica Monastery
+                </option>
+                <option value="Kosovo Museum" data-category="culture">
+                  Kosovo Museum
+                </option>
+              </optgroup>
+              <optgroup label="Something else">
+                <option value="__custom__" data-category="custom">
+                  Add my own stop
+                </option>
+              </optgroup>
+            </select>
+
+            <div id="custom-place-wrap" hidden>
+              <label for="stop-custom">Stop name</label>
+              <input
+                type="text"
+                id="stop-custom"
+                maxlength="80"
+                placeholder="Hotel, restaurant, friend's place"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field-row">
+              <div>
+                <label for="stop-time">Time (optional)</label>
+                <input type="time" id="stop-time" />
+              </div>
+            </div>
+
+            <label for="stop-note">Note (optional)</label>
+            <input
+              type="text"
+              id="stop-note"
+              maxlength="200"
+              placeholder="Book tickets, bring a jacket"
+              autocomplete="off"
+            />
+
+            <button type="submit" class="btn btn-primary" id="add-stop-btn">
+              Add to plan
+            </button>
+            <p id="stop-message" class="form-message" role="status"></p>
+          </form>
+        </aside>
+
+        <section id="itinerary-section" aria-labelledby="itinerary-title">
+          <div class="itinerary-head">
+            <div>
+              <h2 id="itinerary-title">Itinerary</h2>
+              <p id="trip-summary" class="summary">
+                Pick your dates to start planning.
+              </p>
+            </div>
+            <div class="toolbar" role="group" aria-label="Itinerary view">
+              <button
+                type="button"
+                class="btn btn-toggle"
+                data-view="days"
+                aria-pressed="true"
+              >
+                Day by day
+              </button>
+              <button
+                type="button"
+                class="btn btn-toggle"
+                data-view="stops"
+                aria-pressed="false"
+              >
+                Stop by stop
+              </button>
+            </div>
+          </div>
+
+          <div id="itinerary"></div>
+
+          <div class="toolbar actions" role="group" aria-label="Plan actions">
+            <button type="button" class="btn" id="sort-btn">
+              Sort stops by time
+            </button>
+            <button type="button" class="btn" id="copy-btn">Copy as text</button>
+            <button type="button" class="btn" id="print-btn">Print plan</button>
+            <button type="button" class="btn btn-danger" id="clear-btn">
+              Clear plan
+            </button>
+          </div>
+          <p id="action-message" class="form-message" role="status"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
