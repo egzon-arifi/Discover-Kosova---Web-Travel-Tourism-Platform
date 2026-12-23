@@ -4,7 +4,7 @@
   background:
     linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.4)),
     url("../assets/images/pexels-adriatikrudari-22854928.jpg") center / cover
-      no-repeat;
+      no-repeat fixed;
 }
 .hero-content {
   margin-top: 10px;
@@ -50,7 +50,9 @@ h1 {
 }
 #hero-container,
 #action-container,
-#featured-container {
+#featured-container,
+#spotlight-container,
+#newsletter-container {
   display: flex;
   justify-content: center;
 }
@@ -63,7 +65,8 @@ h1 {
   text-decoration: none;
 }
 
-#featured {
+#featured,
+#cultural-spotlight {
   flex-grow: 1;
   max-width: 60%;
   margin-top: 65px;
@@ -115,4 +118,123 @@ hr {
 }
 #featured {
   text-align: center;
+}
+.featured-article-text {
+  text-align: left;
+}
+.filter-button,
+#submit-button {
+  border-radius: 10px;
+  height: 30px;
+  transition: transform 0.2s ease;
+}
+.filter-button:hover {
+  transform: scale(1.15);
+}
+#bttn-row {
+  margin-bottom: 10px;
+}
+.filter-button.active {
+  background-color: #1e3a8a;
+  color: #ffffff;
+  border-color: #1e3a8a;
+} /**/
+#spotlight-container {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 65px;
+}
+
+#cultural-spotlight {
+  flex-grow: 1;
+  max-width: 60%;
+  margin-top: 65px;
+  padding-bottom: 16px;
+  background-color: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 16px;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.accordion-item {
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border: none;
+  background: transparent;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.accordion-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.accordion-trigger.active {
+  background-color: #1e3a8a;
+  color: #ffffff;
+}
+
+.accordion-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.accordion-panel {
+  padding: 12px 16px 16px;
+  color: #0f172a;
+}
+
+.accordion-panel p {
+  margin: 0;
+  line-height: 1.5;
+}
+#newsletter-container {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 65px;
+}
+
+#newsletter {
+  flex-grow: 1;
+  max-width: 40%;
+  padding: 16px 0;
+  background-color: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 10px;
+  text-align: center;
+}
+#emailinput {
+  padding: 0;
+  border-radius: 10px;
+  margin-left: 5px;
+  margin-right: 5px;
+}
+#footer-text {
+  margin-right: 10px;
 }
