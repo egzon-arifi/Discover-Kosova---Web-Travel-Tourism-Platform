@@ -17,14 +17,12 @@ filterButtons.forEach((button) => {
   });
 });
 
-// Cultural & Seasonal Spotlight (jQuery Accordion)
 $(function () {
   $(".accordion-trigger").on("click", function () {
     const $trigger = $(this);
     const $panel = $trigger.next(".accordion-panel");
     const isExpanded = $trigger.attr("aria-expanded") === "true";
 
-    // Close all other panels for a clean accordion effect
     $(".accordion-trigger")
       .not($trigger)
       .removeClass("active")
@@ -33,7 +31,6 @@ $(function () {
       .text("+");
     $(".accordion-panel").not($panel).slideUp(250);
 
-    // Toggle the clicked panel
     $trigger.toggleClass("active", !isExpanded);
     $trigger.attr("aria-expanded", String(!isExpanded));
     $trigger.find(".accordion-icon").text(isExpanded ? "+" : "−");
