@@ -37,3 +37,23 @@ $(function () {
     $panel.slideToggle(250);
   });
 });
+
+const emailbox = document.getElementById("emailinput");
+const form = document.getElementById("email-form");
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (emailRegex.test(emailbox.value.trim())) {
+    let conf = confirm(`Is this the correct email? : ${emailbox.value.trim()}`);
+    let emailvalue;
+    conf
+      ? (emailvalue = emailbox.value.trim())
+      : console.log("Please try again.");
+    if (conf) {
+      localStorage.setItem("email", emailvalue);
+      alert(`${emailvalue} has successfully been registered to our newsletter`);
+    }
+  } else {
+    alert("Please enter a valid email");
+  }
+});
