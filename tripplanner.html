@@ -26,16 +26,21 @@
         <a href="./index.html" class="logo">
           <img
             src="./assets/images/logo.svg"
-            alt="Discover Kosova logo, links to the home page"
+            alt="Discover Kosova home"
             id="main_logo"
           />
+          <img
+            src="./assets/images/icon.svg"
+            alt="Discover Kosova home"
+            id="compact_logo"
+          />
         </a>
-        <a class="nav_member" href="./index.html">Home</a>
+        <a class="nav_member" href="./index.html" id="home">Home</a>
         <a class="nav_member" href="./destinations.html">Destinations</a>
         <a class="nav_member" href="./tripplanner.html" aria-current="page"
           >Trip Planner</a
         >
-        <a class="nav_member" href="#">Tours Info</a>
+        <a class="nav_member" href="./toursinfo.html">Tours Info</a>
         <a class="nav_member" href="#">Contact us</a>
       </nav>
     </header>
@@ -87,7 +92,9 @@
             <label for="stop-place">Place</label>
             <select id="stop-place">
               <optgroup label="Cities">
-                <option value="Prishtina" data-category="city">Prishtina</option>
+                <option value="Prishtina" data-category="city">
+                  Prishtina
+                </option>
                 <option value="Prizren Old Town" data-category="city">
                   Prizren Old Town
                 </option>
@@ -211,7 +218,9 @@
             <button type="button" class="btn" id="sort-btn">
               Sort stops by time
             </button>
-            <button type="button" class="btn" id="copy-btn">Copy as text</button>
+            <button type="button" class="btn" id="copy-btn">
+              Copy as text
+            </button>
             <button type="button" class="btn" id="print-btn">Print plan</button>
             <button type="button" class="btn btn-danger" id="clear-btn">
               Clear plan

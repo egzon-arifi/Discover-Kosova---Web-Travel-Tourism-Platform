@@ -244,6 +244,30 @@ hr {
 #footer-text {
   margin-right: 10px;
 }
+#bttn-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.filter-button,
+#submit-button {
+  font: inherit;
+  padding: 0 12px;
+  border: 1px solid #1e3a8a;
+  background: #fff;
+  color: #1e3a8a;
+  cursor: pointer;
+}
+.hero-content {
+  animation: rise 0.6s ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
 /* tablets */
 @media screen and (max-width: 1023px) {
   .hero-content,
