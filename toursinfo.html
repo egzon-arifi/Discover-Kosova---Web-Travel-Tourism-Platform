@@ -1,177 +1,275 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="Guided tours, seasonal festivals, transport tips, opening hours, and emergency contacts for visitors in Kosovo."
-  />
-  <title>Tours, Events &amp; Practical Info | Discover Kosova</title>
-  <link rel="stylesheet" href="./styles/global.css" />
-  <link rel="stylesheet" href="./styles/toursinfo.css" />
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
-  <script src="./scripts/toursinfo.js" defer></script>
-</head>
-<body>
-  <header>
-    <nav id="nav_container">
-      <a href="./index.html" class="logo">
-        <img
-          src="./assets/images/logo.svg"
-          alt="Main logo, points to index.html main page"
-          id="main_logo"
-        />
-      </a>
-      <a class="nav_member" href="./index.html">Home</a>
-      <a class="nav_member" href="./destinations.html">Destinations</a>
-      <a class="nav_member" href="./tripplanner.html">Trip Planner</a>
-      <a class="nav_member active" href="./toursinfo.html">Tours Info</a>
-      <a class="nav_member" href="*">Contact us</a>
-    </nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Guided tours, seasonal festivals, transport tips, opening hours, and emergency contacts for visitors in Kosovo."
+    />
+    <title>Tours, Events &amp; Practical Info | Discover Kosova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/icon.svg" />
+    <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/toursinfo.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="./scripts/toursinfo.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav id="nav_container">
+        <a href="./index.html" class="logo">
+          <img
+            src="./assets/images/logo.svg"
+            alt="Discover Kosova home"
+            id="main_logo"
+          />
+          <img
+            src="./assets/images/icon.svg"
+            alt="Discover Kosova home"
+            id="compact_logo"
+          />
+        </a>
+        <a class="nav_member" href="./index.html" id="home">Home</a>
+        <a class="nav_member" href="./destinations.html">Destinations</a>
+        <a class="nav_member" href="./tripplanner.html">Trip Planner</a>
+        <a class="nav_member" href="./toursinfo.html" aria-current="page"
+          >Tours Info</a
+        >
+        <a class="nav_member" href="#">Contact us</a>
+      </nav>
+    </header>
 
-  <main class="container">
-    <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite" hidden>
-      <span id="feedback-text"></span>
-      <button type="button" id="close-banner" aria-label="Close notification">&times;</button>
-    </div>
-
-    <section class="hero-intro">
-      <h1>Tours, Events &amp; Practical Info</h1>
-      <p>
-        Plan your trip across Kosovo with guided tour schedules, seasonal festivals,
-        and essential visitor information.
-      </p>
-    </section>
-
-    <section aria-labelledby="tours-heading">
-      <h2 id="tours-heading">Guided Tour Schedules</h2>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Tour Name</th>
-              <th>Duration</th>
-              <th>Season</th>
-              <th>Ticket Price</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Prishtina City Walk</td>
-              <td>3 hours</td>
-              <td>All year</td>
-              <td>&euro;15</td>
-              <td><button type="button" class="btn-select-tour" data-tour="Prishtina City Walk">Highlight</button></td>
-            </tr>
-            <tr>
-              <td>Prizren Old Town &amp; Fortress</td>
-              <td>4 hours</td>
-              <td>Spring &ndash; Autumn</td>
-              <td>&euro;20</td>
-              <td><button type="button" class="btn-select-tour" data-tour="Prizren Old Town &amp; Fortress">Highlight</button></td>
-            </tr>
-            <tr>
-              <td>Rugova Canyon Day Trip</td>
-              <td>Full day (8h)</td>
-              <td>May &ndash; October</td>
-              <td>&euro;45</td>
-              <td><button type="button" class="btn-select-tour" data-tour="Rugova Canyon Day Trip">Highlight</button></td>
-            </tr>
-            <tr>
-              <td>Peja &amp; Gadime Cave</td>
-              <td>6 hours</td>
-              <td>All year</td>
-              <td>&euro;35</td>
-              <td><button type="button" class="btn-select-tour" data-tour="Peja &amp; Gadime Cave">Highlight</button></td>
-            </tr>
-          </tbody>
-        </table>
+    <main class="container">
+      <div
+        id="feedback-banner"
+        class="feedback-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <span id="feedback-text"></span>
+        <button type="button" id="close-banner" aria-label="Close notification">
+          &times;
+        </button>
       </div>
-    </section>
 
-    <section aria-labelledby="events-heading">
-      <h2 id="events-heading">Seasonal Festivals &amp; Events</h2>
-      <div class="cards-grid">
-        <article class="info-card">
-          <h3>DokuFest (Prizren)</h3>
-          <p class="event-date">August</p>
-          <p>International documentary and short film festival held across open-air cinemas in Prizren.</p>
-          <button type="button" class="btn-toggle-details">Show more</button>
-          <p class="extra-details" hidden>Book accommodation early as the city gets very busy during the festival week.</p>
-        </article>
+      <section class="hero-intro">
+        <h1>Tours, Events &amp; Practical Info</h1>
+        <p>
+          Plan your trip across Kosovo with guided tour schedules, seasonal
+          festivals, and essential visitor information.
+        </p>
+      </section>
 
-        <article class="info-card">
-          <h3>Sunny Hill Festival (Prishtina)</h3>
-          <p class="event-date">Summer</p>
-          <p>Major international music festival featuring global and regional artists.</p>
-          <button type="button" class="btn-toggle-details">Show more</button>
-          <p class="extra-details" hidden>Shuttle buses operate regularly between Prishtina city center and the festival park.</p>
-        </article>
+      <section aria-labelledby="tours-heading">
+        <h2 id="tours-heading">Guided Tour Schedules</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Tour Name</th>
+                <th>Duration</th>
+                <th>Season</th>
+                <th>Ticket Price</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Prishtina City Walk</td>
+                <td>3 hours</td>
+                <td>All year</td>
+                <td>&euro;15</td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn-select-tour"
+                    data-tour="Prishtina City Walk"
+                  >
+                    Highlight
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>Prizren Old Town &amp; Fortress</td>
+                <td>4 hours</td>
+                <td>Spring &ndash; Autumn</td>
+                <td>&euro;20</td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn-select-tour"
+                    data-tour="Prizren Old Town &amp; Fortress"
+                  >
+                    Highlight
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>Rugova Canyon Day Trip</td>
+                <td>Full day (8h)</td>
+                <td>May &ndash; October</td>
+                <td>&euro;45</td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn-select-tour"
+                    data-tour="Rugova Canyon Day Trip"
+                  >
+                    Highlight
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>Peja &amp; Gadime Cave</td>
+                <td>6 hours</td>
+                <td>All year</td>
+                <td>&euro;35</td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn-select-tour"
+                    data-tour="Peja &amp; Gadime Cave"
+                  >
+                    Highlight
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <article class="info-card">
-          <h3>Anibar Animation Festival (Peja)</h3>
-          <p class="event-date">July</p>
-          <p>International animation festival with screenings, workshops, and lakeside talks.</p>
-          <button type="button" class="btn-toggle-details">Show more</button>
-          <p class="extra-details" hidden>Great option for combining culture with hiking in Rugova Valley.</p>
-        </article>
-      </div>
-    </section>
+      <section aria-labelledby="events-heading">
+        <h2 id="events-heading">Seasonal Festivals &amp; Events</h2>
+        <div class="cards-grid">
+          <article class="info-card">
+            <h3>DokuFest (Prizren)</h3>
+            <p class="event-date">August</p>
+            <p>
+              International documentary and short film festival held across
+              open-air cinemas in Prizren.
+            </p>
+            <button type="button" class="btn-toggle-details">Show more</button>
+            <p class="extra-details" hidden>
+              Book accommodation early as the city gets very busy during the
+              festival week.
+            </p>
+          </article>
 
-    <section aria-labelledby="practical-heading">
-      <h2 id="practical-heading">Practical Visitor Info</h2>
-      <div class="cards-grid">
-        <article class="info-card">
-          <h3>Transport &amp; Opening Hours</h3>
-          <ul>
-            <li><strong>Intercity Buses:</strong> Frequent departures from Prishtina Bus Station to Peja, Prizren, and Gjakova.</li>
-            <li><strong>Museums:</strong> Usually open Tuesday&ndash;Sunday, 09:00&ndash;17:00.</li>
-            <li><strong>Currency:</strong> Euro (&euro;) is the official currency.</li>
-          </ul>
-        </article>
+          <article class="info-card">
+            <h3>Sunny Hill Festival (Prishtina)</h3>
+            <p class="event-date">Summer</p>
+            <p>
+              Major international music festival featuring global and regional
+              artists.
+            </p>
+            <button type="button" class="btn-toggle-details">Show more</button>
+            <p class="extra-details" hidden>
+              Shuttle buses operate regularly between Prishtina city center and
+              the festival park.
+            </p>
+          </article>
 
-        <article class="info-card">
-          <h3>Emergency Numbers &amp; Tips</h3>
-          <ol>
-            <li><strong>Police:</strong> 192</li>
-            <li><strong>Ambulance:</strong> 194</li>
-            <li><strong>Fire Brigade:</strong> 193</li>
-            <li>Carry some cash for smaller caf&eacute;s, markets, and rural guesthouses.</li>
-          </ol>
-        </article>
-      </div>
-    </section>
+          <article class="info-card">
+            <h3>Anibar Animation Festival (Peja)</h3>
+            <p class="event-date">July</p>
+            <p>
+              International animation festival with screenings, workshops, and
+              lakeside talks.
+            </p>
+            <button type="button" class="btn-toggle-details">Show more</button>
+            <p class="extra-details" hidden>
+              Great option for combining culture with hiking in Rugova Valley.
+            </p>
+          </article>
+        </div>
+      </section>
 
-    <section aria-labelledby="faq-heading">
-      <h2 id="faq-heading">Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <div class="faq-item">
-          <button type="button" class="faq-question">Do I need to book guided tours in advance?</button>
-          <div class="faq-answer">
-            <p>Yes, booking at least 24 hours ahead is recommended, especially during summer and festival weeks.</p>
+      <section aria-labelledby="practical-heading">
+        <h2 id="practical-heading">Practical Visitor Info</h2>
+        <div class="cards-grid">
+          <article class="info-card">
+            <h3>Transport &amp; Opening Hours</h3>
+            <ul>
+              <li>
+                <strong>Intercity Buses:</strong> Frequent departures from
+                Prishtina Bus Station to Peja, Prizren, and Gjakova.
+              </li>
+              <li>
+                <strong>Museums:</strong> Usually open Tuesday&ndash;Sunday,
+                09:00&ndash;17:00.
+              </li>
+              <li>
+                <strong>Currency:</strong> Euro (&euro;) is the official
+                currency.
+              </li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Emergency Numbers &amp; Tips</h3>
+            <ol>
+              <li><strong>Police:</strong> 192</li>
+              <li><strong>Ambulance:</strong> 194</li>
+              <li><strong>Fire Brigade:</strong> 193</li>
+              <li>
+                Carry some cash for smaller caf&eacute;s, markets, and rural
+                guesthouses.
+              </li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              Do I need to book guided tours in advance?
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes, booking at least 24 hours ahead is recommended, especially
+                during summer and festival weeks.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              Are credit cards accepted everywhere?
+            </button>
+            <div class="faq-answer">
+              <p>
+                Cards work in most hotels, restaurants, and malls in cities, but
+                cash (Euro) is useful in smaller towns.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              What is the best time to visit Kosovo?
+            </button>
+            <div class="faq-answer">
+              <p>
+                Spring (April&ndash;June) and autumn (September&ndash;October)
+                offer mild weather, while summer is ideal for festivals.
+              </p>
+            </div>
           </div>
         </div>
-        <div class="faq-item">
-          <button type="button" class="faq-question">Are credit cards accepted everywhere?</button>
-          <div class="faq-answer">
-            <p>Cards work in most hotels, restaurants, and malls in cities, but cash (Euro) is useful in smaller towns.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-question">What is the best time to visit Kosovo?</button>
-          <div class="faq-answer">
-            <p>Spring (April&ndash;June) and autumn (September&ndash;October) offer mild weather, while summer is ideal for festivals.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 Discover Kosova. All rights reserved.</p>
-  </footer>
-</body>
+    <footer class="site-footer">
+      <p>&copy; 2026 Discover Kosova. All rights reserved.</p>
+    </footer>
+  </body>
 </html>
