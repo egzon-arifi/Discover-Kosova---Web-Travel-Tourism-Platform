@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ask about trips and guided tours in Kosova, send a message or share feedback about your visit."
+    />
+    <title>Contact Us | Discover Kosova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/icon.svg" />
+  </head>
+  <body>
+    <header>
+      <nav id="nav_container">
+        <a href="./index.html" class="logo">
+          <img
+            src="./assets/images/logo.svg"
+            alt="Discover Kosova home"
+            id="main_logo"
+          />
+          <img
+            src="./assets/images/icon.svg"
+            alt="Discover Kosova home"
+            id="compact_logo"
+          />
+        </a>
+        <a class="nav_member" href="./index.html" id="home">Home</a>
+        <a class="nav_member" href="./destinations.html">Destinations</a>
+        <a class="nav_member" href="./tripplanner.html">Trip Planner</a>
+        <a class="nav_member" href="./toursinfo.html">Tours Info</a>
+        <a class="nav_member" href="./contact.html" aria-current="page"
+          >Contact us</a
+        >
+      </nav>
+    </header>
+
+    <main>
+      <section id="contact-banner">
+        <div class="banner-content">
+          <h1>Contact Us</h1>
+          <p>Ask about a trip, request a local guide or tell us about your visit to Kosova.</p>
+        </div>
+      </section>
+
+      <form id="contact-form" method="post">
+        <p>Fields marked with * are required.</p>
+
+        <fieldset>
+          <legend>Your details</legend>
+
+          <label for="full-name">Full name *</label>
+          <input type="text" id="full-name" name="fullName" autocomplete="name" required />
+
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
+
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" />
+        </fieldset>
+
+        <label for="inquiry-type">How can we help? *</label>
+        <select id="inquiry-type" name="inquiryType" required>
+          <option value="">Choose a topic</option>
+          <option value="trip">Trip or booking inquiry</option>
+          <option value="guide">Tour or guide request</option>
+          <option value="message">General message</option>
+          <option value="feedback">Visitor feedback</option>
+        </select>
+
+        <fieldset id="trip-details">
+          <legend>For trips and guided tours</legend>
+
+          <label for="destination">Destination</label>
+          <input type="text" id="destination" name="destination" placeholder="e.g. Prizren" />
+
+          <label for="travel-date">Preferred travel date</label>
+          <input type="date" id="travel-date" name="travelDate" />
+
+          <label for="travelers">Number of travelers</label>
+          <input type="number" id="travelers" name="travelers" min="1" />
+        </fieldset>
+
+        <fieldset id="feedback-details">
+          <legend>Visitor feedback</legend>
+
+          <label for="rating">How was your visit?</label>
+          <select id="rating" name="rating">
+            <option value="">Choose a rating</option>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Average</option>
+            <option value="2">2 - Fair</option>
+            <option value="1">1 - Poor</option>
+          </select>
+        </fieldset>
+
+        <label for="message">Your message *</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+
+        <button type="submit" disabled>Send message</button>
+        <p id="form-status" role="status">This form is a preview. Messages cannot be sent yet.</p>
+      </form>
+    </main>
+
+    <footer>
+      <i><span id="footer-text">University of Prishtina - 2026</span></i>
+    </footer>
+  </body>
+</html>
