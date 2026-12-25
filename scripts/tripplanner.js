@@ -1,42 +1,25 @@
-// Trip Planner - beginner version (jQuery)
-//
-// The idea is simple:
-//   1. All the data lives in one object called "trip".
-//   2. When the user does something (picks dates, adds a stop, removes a stop),
-//      we change "trip", save it, and draw the page again.
 
 $(document).ready(function () {
-  // ---------- 1. The data ----------
 
-  var MAX_DAYS = 30; // the longest trip we allow
 
-  // A stop looks like this:
-  // { day: 0, place: "Prizren Fortress", category: "culture", time: "09:00", note: "Bring water" }
-  // "day: 0" means the first day of the trip, "day: 1" the second day, and so on.
+  var MAX_DAYS = 30; 
   var trip = { name: "", start: "", end: "", stops: [] };
 
-  var view = "days"; // "days" = day by day, "stops" = one list of all stops
-
-  // ---------- 2. Load the saved plan (if there is one) ----------
+  var view = "days"; 
 
   var saved = localStorage.getItem("tripPlan");
   if (saved !== null) {
     trip = JSON.parse(saved);
   }
 
-  // ---------- 3. Small helper functions ----------
-
-  // Save the plan in the browser so it is still there after a refresh
   function saveTrip() {
     localStorage.setItem("tripPlan", JSON.stringify(trip));
   }
 
-  // Show a message under a form. type is "error", "ok" or "" (no color)
   function showMessage(selector, text, type) {
     $(selector).text(text).removeClass("error ok").addClass(type);
   }
 
-  // How many days are between the arrival and leaving date (both included)?
   function countDays() {
     if (trip.start === "" || trip.end === "") {
       return 0;
@@ -47,10 +30,9 @@ $(document).ready(function () {
       return 0;
     }
     var milliseconds = endDate - startDate;
-    return Math.round(milliseconds / 86400000) + 1; // 86400000 ms = 1 day
+    return Math.round(milliseconds / 86400000) + 1; 
   }
 
-  // Number of days we can really use (0 if the dates are missing or wrong)
   function validDays() {
     var days = countDays();
     if (days > MAX_DAYS) {
@@ -59,7 +41,6 @@ $(document).ready(function () {
     return days;
   }
 
-  // Message to show when the dates are wrong
   function dateProblem() {
     if (trip.start === "" || trip.end === "") {
       return "";
@@ -74,10 +55,9 @@ $(document).ready(function () {
     return "";
   }
 
-  // Text for day number i, for example "Monday, 5 January"
   function dayLabel(i) {
     var date = new Date(trip.start + "T00:00:00");
-    date.setDate(date.getDate() + i); // move forward i days
+    date.setDate(date.getDate() + i); 
     return date.toLocaleDateString("en-GB", {
       weekday: "long",
       day: "numeric",
@@ -85,9 +65,6 @@ $(document).ready(function () {
     });
   }
 
-  // ---------- 4. Drawing the page ----------
-
-  // Fill the "Day" drop-down in the Add a stop form
   function fillDaySelect() {
     var days = validDays();
     var $select = $("#stop-day");
@@ -108,14 +85,12 @@ $(document).ready(function () {
     $select.prop("disabled", false);
   }
 
-  // Build one stop (a <li> element) from trip.stops[index]
   function makeStop(index, cssClass, showDay) {
     var stop = trip.stops[index];
 
     var $item = $("<li>").addClass(cssClass);
     var $main = $("<div>").addClass("stop-main");
 
-    // Use .text() (not .html()) so anything the user types is shown as plain text
     $main.append($("<p>").addClass("stop-title").text(stop.place));
 
     var $meta = $("<p>").addClass("stop-meta");
@@ -132,7 +107,6 @@ $(document).ready(function () {
       $main.append($("<p>").addClass("stop-note").text(stop.note));
     }
 
-    // Remove button. data-index tells us which stop it belongs to.
     var $removeButton = $("<button>")
       .attr("type", "button")
       .attr("data-index", index)
@@ -146,7 +120,6 @@ $(document).ready(function () {
     return $item;
   }
 
-  // Draw the "Day by day" view: one card for each day
   function drawDayView(days) {
     for (var i = 0; i < days; i++) {
       var $card = $("<section>").addClass("day-card");
@@ -156,7 +129,6 @@ $(document).ready(function () {
       $header.append($("<span>").addClass("day-date").text(dayLabel(i)));
       $card.append($header);
 
-      // Go through all stops and pick the ones that belong to day i
       var $list = $("<ul>").addClass("stops");
       var stopsToday = 0;
       for (var j = 0; j < trip.stops.length; j++) {
@@ -176,7 +148,6 @@ $(document).ready(function () {
     }
   }
 
-  // Draw the "Stop by stop" view: one numbered list of everything
   function drawStopView(days) {
     if (trip.stops.length === 0) {
       $("#itinerary").append($("<p>").addClass("empty-state").text("No stops yet. Use the form to add your first stop."));
@@ -194,7 +165,6 @@ $(document).ready(function () {
     $("#itinerary").append($list);
   }
 
-  // Draw the whole itinerary
   function drawItinerary() {
     var days = validDays();
     $("#itinerary").empty();
@@ -218,24 +188,19 @@ $(document).ready(function () {
     }
   }
 
-  // ---------- 5. Reacting to the user ----------
-
-  // The trip name changes
   $("#trip-name").on("input", function () {
     trip.name = $(this).val().trim();
     saveTrip();
     drawItinerary();
   });
 
-  // An arrival or leaving date changes
   $("#trip-start, #trip-end").on("change", function () {
     trip.start = $("#trip-start").val();
     trip.end = $("#trip-end").val();
-    $("#trip-end").attr("min", trip.start); // the leaving date can't be before arrival
+    $("#trip-end").attr("min", trip.start); 
 
     showMessage("#date-message", dateProblem(), "error");
 
-    // If the trip got shorter, move stops from removed days to the last day
     var days = validDays();
     if (days > 0) {
       for (var i = 0; i < trip.stops.length; i++) {
@@ -250,7 +215,6 @@ $(document).ready(function () {
     drawItinerary();
   });
 
-  // Show the text box when the user picks "Add my own stop"
   $("#stop-place").on("change", function () {
     if ($(this).val() === "__custom__") {
       $("#custom-place-wrap").prop("hidden", false);
@@ -259,10 +223,8 @@ $(document).ready(function () {
     }
   });
 
-  // The "Add to plan" form is sent
   $("#stop-form").on("submit", function (event) {
-    event.preventDefault(); // stop the page from reloading
-
+    event.preventDefault(); 
     if (validDays() === 0) {
       showMessage("#stop-message", "Set your dates first.", "error");
       return;
@@ -287,19 +249,16 @@ $(document).ready(function () {
       note: $("#stop-note").val().trim(),
     };
 
-    trip.stops.push(newStop); // add it to the end of the list
+    trip.stops.push(newStop);
     saveTrip();
     drawItinerary();
 
-    // Empty the optional fields, ready for the next stop
     $("#stop-custom").val("");
     $("#stop-time").val("");
     $("#stop-note").val("");
     showMessage("#stop-message", "Added " + place + ".", "ok");
   });
 
-  // A "Remove" button is clicked.
-  // The buttons are created by JavaScript later, so we listen on #itinerary.
   $("#itinerary").on("click", ".remove", function () {
     var index = $(this).data("index");
     trip.stops.splice(index, 1); // remove 1 item at that position
@@ -307,7 +266,6 @@ $(document).ready(function () {
     drawItinerary();
   });
 
-  // Day by day / Stop by stop buttons
   $(".btn-toggle").on("click", function () {
     view = $(this).data("view");
     $(".btn-toggle").attr("aria-pressed", "false");
@@ -315,12 +273,10 @@ $(document).ready(function () {
     drawItinerary();
   });
 
-  // Print button
   $("#print-btn").on("click", function () {
     window.print();
   });
 
-  // Clear plan button
   $("#clear-btn").on("click", function () {
     if (confirm("Clear your trip name, dates and all stops?")) {
       trip = { name: "", start: "", end: "", stops: [] };
@@ -335,7 +291,6 @@ $(document).ready(function () {
     }
   });
 
-  // ---------- 6. Start: show the saved plan ----------
 
   $("#trip-name").val(trip.name);
   $("#trip-start").val(trip.start);
