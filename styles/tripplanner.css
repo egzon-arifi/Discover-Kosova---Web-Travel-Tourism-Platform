@@ -413,9 +413,3 @@ select:disabled {
     border-bottom: 2px solid var(--navy);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
-}
