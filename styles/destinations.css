@@ -10,3 +10,28 @@
 .results-column{
     border:2px solid black;
 }
+.map-container svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.map-region {
+    fill: #e2e8f0;
+    stroke: #475569;
+    stroke-width: 1.5;
+    cursor: pointer;
+    transition: fill 0.2s ease, transform 0.2s ease;
+}
+
+.map-region:hover,
+.map-region:focus {
+    fill: #fde68a;
+    outline: none;
+}
+
+.map-region.active {
+    fill: #f59e0b;
+    stroke: #1e293b;
+    stroke-width: 2;
+}
