@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Destinations & Attractions | Discover Kosova</title>
     <link rel="stylesheet" href="styles/destinations.css">
+    <script src="scripts/destinations.js" defer></script>
+    <script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
 </head>
 <body>
     <header></header>
@@ -116,11 +118,11 @@
             <form>
                 <label for="search">Search attractions</label>
                 <input type="text" id="search">
-                <button type="button">All</button>
-                <button type="button">Historical Sites</button>
-                <button type="button">Nature & Parks</button>
-                <button type="button">Cities & Urban</button>
-                <button type="button">Cultural Heritage</button>
+                <button type="button" class="filter-btn" id="all">All</button>
+                <button type="button" class="filter-btn" id="historical">Historical Sites</button>
+                <button type="button" class="filter-btn" id="nature">Nature & Parks</button>
+                <button type="button" class="filter-btn" id="urban">Cities & Urban</button>
+                <button type="button" class="filter-btn" id="cultural">Cultural Heritage</button>
                 <label for="region-select">Region</label>
 <select id="region-select">
     <!-- regjionet -->
@@ -146,19 +148,19 @@
             </ul>
         </section>
         <!-- location cards -->
-        <section>
-            <article>
-                <!-- veni i par -->
+        <section id="location-cards">
+            <!-- <article>- commented se js e kryn tash
+                veni i par 
                 <img>
                 <h3>veni i par</h3>
                 <button type="button">View facts</button>
             </article>
-             <article>
-                <!-- veni i dyt -->
-                <img>
+             <article> --> 
+                <!-- veni i dyt  
+                 <img>
                 <h3>veni i dyt</h3>
                 <button type="button">View more</button>
-            </article>
+            </article> --> 
         </section>
         <!-- quick facts -->
          <section>
@@ -174,7 +176,7 @@
                     <th>Entry Fee</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="table-data">
 
                 </tbody>
             </table>
