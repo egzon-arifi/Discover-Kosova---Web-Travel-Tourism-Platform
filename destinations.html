@@ -4,29 +4,71 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Destinations & Attractions | Discover Kosova</title>
+    <link rel="stylesheet" href="./styles/global.css" />
     <link rel="stylesheet" href="styles/destinations.css">
-    <script src="scripts/destinations.js" defer></script>
     <script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
+    <script src="scripts/destinations.js" defer></script>
 </head>
 <body>
-    <header></header>
+    <header>   
+        <!-- header global, copy pasted -->
+        <nav id="nav_container">
+        <a href="./index.html" class="logo">
+          <img
+            src="./assets/images/logo.svg"
+            alt="Discover Kosova home"
+            id="main_logo"
+          />
+          <img
+            src="./assets/images/icon.svg"
+            alt="Discover Kosova home"
+            id="compact_logo"
+          />
+        </a>
+        <a class="nav_member" href="./index.html" id="home"
+          >Home</a
+        >
+        <a class="nav_member" href="./destinations.html" aria-current="page">Destinations</a>
+        <a class="nav_member" href="./tripplanner.html">Trip Planner</a>
+        <a class="nav_member" href="./toursinfo.html">Tours Info</a>
+        <a class="nav_member" href="#">Contact us</a>
+      </nav></header>
     <main>
         <section>
             <h1>Explore Destinations & Attractions</h1>
             <p>Explore Kosovo and its Landmarks</p>
+        </section>
+        <!-- pjesa right,search e kejt-->
+        <section class="controls-bar">
+            <form>
+                <label for="search">Search attractions</label>
+                <input type="text" id="search" placeholder="Search attractions...">
+                <button type="button" class="filter-btn active" id="all">All</button>
+                <button type="button" class="filter-btn" id="historical">Historical Sites</button>
+                <button type="button" class="filter-btn" id="nature">Nature & Parks</button>
+                <button type="button" class="filter-btn" id="urban">Cities & Urban</button>
+                <button type="button" class="filter-btn" id="cultural">Cultural Heritage</button>
+                <label for="region-select">Region</label>
+<select id="region-select">
+    <!-- regjionet -->
+    <option value="all">All Regions</option>
+    <option value="prishtina">Prishtina</option>
+    <option value="mitrovica">Mitrovica</option>
+    <option value="peja">Peja</option>
+    <option value="gjakova">Gjakova</option>
+    <option value="prizren">Prizren</option>
+    <option value="ferizaj">Ferizaj</option>
+    <option value="gjilan">Gjilan</option>
+</select>
+            </form>
         </section>
         <div class="main-layout">
         <!-- pjesa majt, me hart kosoves -->
          <div class="map-column">
             <aside>
                 <!-- temp -->
-                <h2>harta kosoves</h2> 
-                <p>Legend:</p>
-                <ul>
-                    <li>Cities</li>
-                    <li>Nature</li>
-                    <li>Historical Landmarks</li>
-                </ul>
+                <h2>Harta e Kosovës / Kosovo Regions Map</h2>
+                <span id="region-pill">All Regions</span>
             <!-- HARTA E KOSOVES -->
                 <div class="map-container">
     <svg
@@ -111,43 +153,20 @@
     </svg>
 </div>
             </aside>
-            </div>
-        <div class="results-column">
-        <!-- pjesa right,search e kejt-->
-        <section>
-            <form>
-                <label for="search">Search attractions</label>
-                <input type="text" id="search">
-                <button type="button" class="filter-btn" id="all">All</button>
-                <button type="button" class="filter-btn" id="historical">Historical Sites</button>
-                <button type="button" class="filter-btn" id="nature">Nature & Parks</button>
-                <button type="button" class="filter-btn" id="urban">Cities & Urban</button>
-                <button type="button" class="filter-btn" id="cultural">Cultural Heritage</button>
-                <label for="region-select">Region</label>
-<select id="region-select">
-    <!-- regjionet -->
-    <option value="all">All Regions</option>
-    <option value="prishtina">Prishtina</option>
-    <option value="mitrovica">Mitrovica</option>
-    <option value="peja">Peja</option>
-    <option value="gjakova">Gjakova</option>
-    <option value="prizren">Prizren</option>
-    <option value="ferizaj">Ferizaj</option>
-    <option value="gjilan">Gjilan</option>
-</select>
-            </form>
-        </section>
-        <!-- info per regjionin, ndrrohet kur e bon select regjionin nalt  -->
-        <section>
+            <!-- info per regjionin, ndrrohet kur e bon select regjionin nalt  -->
+        <section class="region-overview">
             <ul>
-               <li id="region">regioni</li> 
-               <li id="sezona">sezona</li> 
-               <li id="kategoria">kategoria</li> 
-               <li id="rekomandim">rekomandim</li> 
-               <li id="hyrja">hyrja</li> 
+               <li id="region">Region: </li> 
+               <li id="sezona">Best Season: </li> 
+               <li id="kategoria">Category: </li> 
+               <li id="rekomandim">Recommended Duration: </li> 
+               <li id="hyrja">Entry Fee: </li> 
             </ul>
         </section>
         <!-- location cards -->
+            </div>
+        <div class="results-column">
+        <h2 id="results-heading">Destinations</h2>
         <section id="location-cards">
             <!-- <article>- commented se js e kryn tash
                 veni i par 
@@ -163,7 +182,7 @@
             </article> --> 
         </section>
         <!-- quick facts -->
-         <section>
+         <section class="quick-facts">
             <h2>Quick Facts comparison</h2>
             <table>
                 <thead>
