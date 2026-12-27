@@ -10,7 +10,6 @@ $(function () {
   const $phone = $("#phone");
   const $name = $("#full-name");
   const $message = $("#message");
-  const initialStatus = "This is a demo form. No message will be sent.";
 
   const now = new Date();
   const today = [
@@ -50,7 +49,7 @@ $(function () {
   $topic.on("change", updateTopic);
   $form.on("input change", "input, select, textarea", function () {
     validateFields();
-    $status.text(initialStatus);
+    $status.text("").prop("hidden", true);
   });
 
   $form.on("submit", function (event) {
@@ -58,14 +57,14 @@ $(function () {
     validateFields();
 
     if (!form.reportValidity()) {
-      $status.text("Please check the highlighted fields and try again.");
+      $status.text("Please check the highlighted fields and try again.").prop("hidden", false);
       return;
     }
 
-    $status.text("Your message passed validation. This is a demo, so it has not been sent.");
+    $status.text("Message validated successfully.").prop("hidden", false);
   });
 
   updateTopic();
-  $status.text(initialStatus);
+  $status.text("").prop("hidden", true);
   $form.find("button[type='submit']").prop("disabled", false);
 });
